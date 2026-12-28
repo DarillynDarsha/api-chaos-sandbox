@@ -278,17 +278,34 @@ function TrafficMonitor() {
     })
   }, [traffic, search, methodFilter, statusFilter])
 
-  // Date formatting
+  // Date formatting - UTC to IST
   const formatDate = (date) => {
     if (!date) return '—'
 
-    return new Date(date).toLocaleString('en-IN', {
+    let dateValue = String(date)
+
+    // Treat timezone-less backend timestamps as UTC.
+    const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(dateValue)
+
+    if (!hasTimezone) {
+      dateValue = `${dateValue.replace(' ', 'T')}Z`
+    }
+
+    const parsedDate = new Date(dateValue)
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return '—'
+    }
+
+    return parsedDate.toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
       day: '2-digit',
       month: 'short',
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
+      hour12: true,
     })
   }
 
@@ -487,7 +504,7 @@ function TrafficMonitor() {
                   <th>STATUS</th>
                   <th>LATENCY</th>
                   <th>RESULT</th>
-                  <th>TIMESTAMP</th>
+                  <th>TIMESTAMP (IST)</th>
                 </tr>
               </thead>
 
