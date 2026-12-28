@@ -1,0 +1,424 @@
+.api-console-page {
+  width: 100%;
+  animation: consoleFadeIn 0.35s ease;
+}
+
+@keyframes consoleFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.api-console-page .page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.api-console-page .eyebrow {
+  display: block;
+  color: var(--accent-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  margin-bottom: 7px;
+}
+
+.api-console-page .page-heading h1 {
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.api-console-page .page-heading p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.console-heading-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-secondary);
+  background: rgba(36, 127, 136, 0.13);
+  border: 1px solid rgba(90, 157, 160, 0.2);
+  border-radius: 12px;
+}
+
+.console-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.console-request-panel,
+.console-response-panel {
+  min-width: 0;
+  padding: 23px;
+  background: #1C2225;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.console-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: var(--accent-secondary);
+  margin-bottom: 25px;
+}
+
+.console-panel-heading h2 {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.console-panel-heading p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.console-form-group {
+  margin-bottom: 21px;
+}
+
+.console-form-group label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  margin-bottom: 9px;
+}
+
+.console-form-group select,
+.console-form-group input,
+.console-header-row input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  color: var(--text-primary);
+  background: #151B1D;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  font-size: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.console-form-group select:focus,
+.console-form-group input:focus,
+.console-header-row input:focus,
+.console-body-editor:focus {
+  border-color: var(--accent-primary);
+}
+
+.console-form-group select option {
+  background: #191F21;
+}
+
+.console-form-group small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.console-url-row {
+  display: flex;
+  gap: 9px;
+}
+
+.console-url-row .method-select {
+  width: 105px;
+  flex-shrink: 0;
+  color: var(--accent-secondary);
+  font-weight: 700;
+}
+
+.console-url-row input {
+  flex: 1;
+}
+
+.console-section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 23px 0;
+}
+
+.console-subsection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.console-subsection-heading h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.console-subsection-heading span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.console-add-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  color: var(--accent-secondary);
+  background: rgba(36, 127, 136, 0.12);
+  border: 1px solid rgba(90, 157, 160, 0.2);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.console-add-button:hover {
+  background: rgba(36, 127, 136, 0.22);
+}
+
+.console-headers {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.console-header-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 34px;
+  gap: 8px;
+}
+
+.console-remove-button {
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  background: #252D30;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: 0.2s ease;
+}
+
+.console-remove-button:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.console-body-editor {
+  width: 100%;
+  min-height: 170px;
+  resize: vertical;
+  padding: 14px;
+  color: #B9D9D5;
+  background: #151B1D;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  transition: border-color 0.2s ease;
+}
+
+.console-send-button {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  color: #FFFFFF;
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.console-send-button:hover:not(:disabled) {
+  background: #2C929B;
+  transform: translateY(-1px);
+}
+
+.console-send-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.console-spinner {
+  animation: consoleSpin 1s linear infinite;
+}
+
+@keyframes consoleSpin {
+  to { transform: rotate(360deg); }
+}
+
+.console-response-panel {
+  min-height: 490px;
+}
+
+.console-response-empty {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.console-empty-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-secondary);
+  background: rgba(36, 127, 136, 0.12);
+  border: 1px solid rgba(90, 157, 160, 0.17);
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.console-response-empty h3 {
+  color: var(--text-primary);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.console-response-empty p {
+  max-width: 240px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.console-response-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: #151B1D;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 17px;
+}
+
+.console-status,
+.console-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.console-status.success {
+  color: var(--success);
+}
+
+.console-status.failed {
+  color: var(--danger);
+}
+
+.console-time {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.console-error-message {
+  padding: 11px 13px;
+  color: #F08B8B;
+  background: rgba(217, 87, 87, 0.09);
+  border: 1px solid rgba(217, 87, 87, 0.22);
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.console-response-body {
+  overflow: hidden;
+  background: #151B1D;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.console-response-body-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  color: var(--text-secondary);
+  background: #1C2225;
+  border-bottom: 1px solid var(--border);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.console-response-body pre {
+  max-height: 500px;
+  overflow: auto;
+  padding: 16px;
+  color: #B9D9D5;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+  .console-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .console-response-panel {
+    min-height: 350px;
+  }
+
+  .console-response-empty {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  .console-request-panel,
+  .console-response-panel {
+    padding: 16px;
+  }
+
+  .api-console-page .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .console-header-row {
+    grid-template-columns: 1fr 1fr 30px;
+    gap: 5px;
+  }
+
+  .console-header-row input {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .console-url-row .method-select {
+    width: 85px;
+  }
+}
