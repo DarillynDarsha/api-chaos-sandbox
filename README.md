@@ -2,65 +2,35 @@
 
 
 
-\### Monitor your API performance and test resilience in real time.
+\*\*Monitor your API performance and test resilience in real time.\*\*
 
 
 
-ChaosLab is a developer-focused API testing and resilience platform designed to help developers inspect API behavior, simulate failures, validate API contracts, monitor request traffic, and track regression test results.
+A developer-focused API testing platform that combines request forwarding, chaos engineering, API contract validation, and regression testing in one workspace.
 
 
 
-The platform combines API request forwarding, chaos engineering, JSON schema validation, real-time traffic monitoring, and resilience analytics into a centralized dashboard.
+\## Live Demo
 
 
 
-\*\*Live Demo:\*\* \[ChaosLab](https://chaoslab-api-sandbox.vercel.app/)
+\- \*\*Frontend:\*\* https://chaoslab-api-sandbox.vercel.app/
+
+\- \*\*Backend API:\*\* https://api-chaos-sandbox.onrender.com
+
+\- \*\*Health Check:\*\* https://api-chaos-sandbox.onrender.com/actuator/health
 
 
 
-\*\*Backend API:\*\* \[Spring Boot Backend](https://api-chaos-sandbox.onrender.com)
+\## Overview
 
 
 
-\*\*Backend Health:\*\* \[Health Check](https://api-chaos-sandbox.onrender.com/actuator/health)
+ChaosLab helps developers evaluate API reliability by forwarding requests to external APIs, simulating failures, validating response contracts, and tracking request performance.
 
 
 
-\---
-
-
-
-\## Project Overview
-
-
-
-Testing an API under normal conditions does not always reveal how it behaves when failures, latency, or unexpected responses occur.
-
-
-
-ChaosLab addresses this by providing an environment where developers can:
-
-
-
-\- Forward requests to external APIs through a configurable proxy.
-
-\- Introduce simulated latency, failures, and timeout conditions.
-
-\- Define API contracts using JSON schemas.
-
-\- Validate API responses against expected structures.
-
-\- Execute regression tests and review historical results.
-
-\- Monitor API traffic and analyze performance metrics.
-
-
-
-The goal is to make API behavior and resilience easier to inspect, test, and understand.
-
-
-
-\---
+The platform provides a centralized interface to inspect API behaviour and identify potential reliability issues.
 
 
 
@@ -68,145 +38,25 @@ The goal is to make API behavior and resilience easier to inspect, test, and und
 
 
 
-\### 1. API Request Proxy
+\- \*\*API Request Proxy\*\* — Forward GET, POST, PUT, PATCH, and DELETE requests to configured APIs.
 
+\- \*\*Chaos Simulation\*\* — Configure artificial latency, failure rates, and timeout scenarios.
 
+\- \*\*API Contract Validation\*\* — Validate API responses against JSON schemas.
 
-\- Forward requests to configured target APIs.
+\- \*\*Regression Testing\*\* — Execute multiple contracts and track historical test results.
 
-\- Support GET, POST, PUT, PATCH, and DELETE methods.
+\- \*\*Traffic Monitoring\*\* — Inspect request methods, endpoints, response status, and latency.
 
-\- Inspect API responses and HTTP status codes.
+\- \*\*Real-Time Updates\*\* — Receive traffic updates using Server-Sent Events (SSE).
 
-\- Capture request activity and response latency.
+\- \*\*Analytics Dashboard\*\* — Review request statistics and performance metrics.
 
-\- Maintain request history for monitoring and analysis.
+\- \*\*Resilience Reports\*\* — Evaluate API reliability using recorded traffic.
 
+\- \*\*Authentication\*\* — User registration, login, and JWT-based authentication.
 
-
-\### 2. Chaos Engineering
-
-
-
-\- Configure artificial response latency.
-
-\- Simulate API request failures.
-
-\- Configure failure rates.
-
-\- Simulate timeout scenarios.
-
-\- Observe API behavior under different failure conditions.
-
-
-
-\### 3. API Contract Validation
-
-
-
-\- Create and manage API contracts.
-
-\- Configure expected HTTP status codes.
-
-\- Define JSON response schemas.
-
-\- Validate actual API responses against expected structures.
-
-\- Detect missing required properties and schema mismatches.
-
-
-
-\### 4. Regression Testing
-
-
-
-\- Execute individual API contract validations.
-
-\- Run multiple enabled contracts together.
-
-\- Track passed and failed validations.
-
-\- Calculate regression test pass percentages.
-
-\- Maintain regression execution history.
-
-\- Inspect previous test results.
-
-
-
-\### 5. Real-Time Traffic Monitoring
-
-
-
-\- Monitor API request activity.
-
-\- View successful and failed requests.
-
-\- Filter traffic by HTTP method and status.
-
-\- Inspect endpoint information and response details.
-
-\- Receive traffic updates using Server-Sent Events (SSE).
-
-
-
-\### 6. Analytics Dashboard
-
-
-
-\- View total API requests.
-
-\- Analyze successful and failed request percentages.
-
-\- Monitor average response latency.
-
-\- Inspect HTTP status distributions.
-
-\- Analyze request methods.
-
-\- Compare response-time performance.
-
-
-
-\### 7. Resilience Reports
-
-
-
-\- Evaluate API reliability.
-
-\- View successful and failed request counts.
-
-\- Monitor average response latency.
-
-\- Track simulated failures and timeouts.
-
-\- Display overall API health status.
-
-
-
-\### 8. Authentication and Security
-
-
-
-\- User registration and login.
-
-\- JWT-based authentication.
-
-\- Protected application endpoints.
-
-\- Password hashing.
-
-\- Target URL validation.
-
-\- Restrictions against localhost, private, reserved, and internal IP addresses.
-
-\- DNS validation and address pinning for outbound API requests.
-
-\- Redirect following disabled for proxied requests.
-
-
-
-\---
+\- \*\*Security Validation\*\* — Validate target URLs and restrict unsafe network destinations.
 
 
 
@@ -214,167 +64,93 @@ The goal is to make API behavior and resilience easier to inspect, test, and und
 
 
 
-| Category | Technologies |
+| Layer | Technologies |
 
 |---|---|
 
-| Frontend | React 19 |
+| Frontend | React 19, Vite |
 
-| Frontend Build Tool | Vite 8 |
-
-| Routing | React Router |
-
-| HTTP Client | Axios |
+| Styling | CSS |
 
 | Charts | Recharts |
 
-| Icons | Lucide React |
+| HTTP Client | Axios |
 
-| Backend | Java 21 |
-
-| Backend Framework | Spring Boot 4.2.1 |
-
-| API Development | Spring Web MVC, Spring WebFlux |
+| Backend | Java 21, Spring Boot 4.2.1 |
 
 | Security | Spring Security, JWT |
 
-| ORM | Spring Data JPA, Hibernate |
-
 | Database | MySQL / TiDB Cloud |
 
-| Schema Validation | JSON Schema Validator |
+| API Communication | Spring WebClient |
+
+| Contract Validation | JSON Schema |
 
 | Real-Time Communication | Server-Sent Events |
 
-| Backend Build Tool | Maven |
+| Testing | JUnit 5, Mockito, Spring Boot Test |
 
-| Frontend Hosting | Vercel |
-
-| Backend Hosting | Render |
+| Deployment | Vercel, Render |
 
 
 
-\---
-
-
-
-\## Application Architecture
-
-
-
-ChaosLab uses a frontend-backend architecture.
+\## Architecture
 
 
 
 ```text
 
-&#x20;                  Developer
+&#x20;                Developer
 
-&#x20;                      |
+&#x20;                    |
 
-&#x20;                      v
+&#x20;                    v
 
-&#x20;               React Frontend
+&#x20;            React Frontend
 
-&#x20;                   Vercel
+&#x20;                    |
 
-&#x20;                      |
+&#x20;                    v
 
-&#x20;                      v
+&#x20;             Spring Boot API
 
-&#x20;             Spring Boot Backend
+&#x20;                    |
 
-&#x20;                   Render
+&#x20;         +----------+----------+
 
-&#x20;                      |
+&#x20;         |          |          |
 
-&#x20;         +------------+------------+
+&#x20;         v          v          v
 
-&#x20;         |            |            |
+&#x20;      Sandbox    Contract    Traffic
 
-&#x20;         v            v            v
+&#x20;      Proxy      Validation  Monitoring
 
-&#x20;      API Proxy   Chaos Engine   Contract
+&#x20;         |          |          |
 
-&#x20;                                Validation
+&#x20;         v          v          v
 
-&#x20;         |            |            |
+&#x20;      External    JSON       Analytics
 
-&#x20;         +------------+------------+
+&#x20;      APIs        Schema     \& Reports
 
-&#x20;                      |
+&#x20;         |
 
-&#x20;                      v
+&#x20;         v
 
-&#x20;               Target External API
+&#x20;     Chaos Engine
 
-&#x20;                      |
+&#x20;  (Latency / Failure /
 
-&#x20;                      v
+&#x20;      Timeout)
 
-&#x20;               Response Processing
+&#x20;         |
 
-&#x20;                      |
+&#x20;         v
 
-&#x20;            +---------+---------+
-
-&#x20;            |                   |
-
-&#x20;            v                   v
-
-&#x20;       Traffic Logs        Analytics
-
-&#x20;            |
-
-&#x20;            v
-
-&#x20;       MySQL / TiDB Cloud
+&#x20;      MySQL DB
 
 ```
-
-
-
-\### Backend Responsibilities
-
-
-
-\- Handles authentication and authorization.
-
-\- Manages sandbox configurations.
-
-\- Forwards API requests to target endpoints.
-
-\- Applies configured chaos conditions.
-
-\- Validates API response contracts.
-
-\- Records traffic and regression test results.
-
-\- Provides analytics and resilience reports.
-
-\- Streams traffic updates to the frontend.
-
-
-
-\### Frontend Responsibilities
-
-
-
-\- Provides the application dashboard.
-
-\- Manages API sandbox configurations.
-
-\- Allows developers to execute API requests.
-
-\- Displays traffic activity and analytics.
-
-\- Provides contract management and validation interfaces.
-
-\- Displays regression history and resilience reports.
-
-
-
-\---
 
 
 
@@ -386,189 +162,75 @@ ChaosLab uses a frontend-backend architecture.
 
 api-chaos-sandbox/
 
-│
+|
 
-├── backend/
+|-- backend/
 
-│   ├── .mvn/
+|   |-- src/main/java/com/chaossandbox/
 
-│   │   └── wrapper/
+|   |   |-- chaos/
 
-│   │
+|   |   |-- config/
 
-│   ├── src/
+|   |   |-- controller/
 
-│   │   ├── main/
+|   |   |-- dto/
 
-│   │   │   ├── java/com/chaossandbox/
+|   |   |-- entity/
 
-│   │   │   │   ├── ApiChaosSandboxApplication.java
+|   |   |-- exception/
 
-│   │   │   │   │
+|   |   |-- forwarding/
 
-│   │   │   │   ├── chaos/
+|   |   |-- repository/
 
-│   │   │   │   │   └── ChaosEngineService.java
+|   |   |-- security/
 
-│   │   │   │   │
+|   |   |-- service/
 
-│   │   │   │   ├── config/
+|   |   |-- sse/
 
-│   │   │   │   │   ├── CorsConfig.java
+|   |
 
-│   │   │   │   │   ├── PasswordConfig.java
+|   |-- src/main/resources/
 
-│   │   │   │   │   ├── SecurityConfig.java
+|   |-- src/test/java/
 
-│   │   │   │   │   └── WebClientConfig.java
+|   |-- Dockerfile
 
-│   │   │   │   │
+|   |-- pom.xml
 
-│   │   │   │   ├── controller/
+|
 
-│   │   │   │   │   ├── ApiContractController.java
+|-- frontend/
 
-│   │   │   │   │   ├── AuthController.java
+|   |-- src/
 
-│   │   │   │   │   ├── ContractValidationController.java
+|   |   |-- assets/
 
-│   │   │   │   │   ├── ProxyController.java
+|   |   |-- components/
 
-│   │   │   │   │   ├── RegressionHistoryController.java
+|   |   |-- pages/
 
-│   │   │   │   │   ├── ResilienceReportController.java
+|   |   |-- services/
 
-│   │   │   │   │   ├── SandboxController.java
+|   |   |-- App.jsx
 
-│   │   │   │   │   ├── TrafficLogController.java
+|   |   |-- App.css
 
-│   │   │   │   │   └── TrafficStreamController.java
+|   |
 
-│   │   │   │   │
+|   |-- package.json
 
-│   │   │   │   ├── dto/
+|
 
-│   │   │   │   ├── entity/
-
-│   │   │   │   ├── exception/
-
-│   │   │   │   ├── forwarding/
-
-│   │   │   │   ├── repository/
-
-│   │   │   │   ├── security/
-
-│   │   │   │   ├── service/
-
-│   │   │   │   └── sse/
-
-│   │   │   │
-
-│   │   │   └── resources/
-
-│   │   │       └── application.properties
-
-│   │   │
-
-│   │   └── test/
-
-│   │       └── java/com/chaossandbox/
-
-│   │           ├── controller/
-
-│   │           ├── forwarding/
-
-│   │           ├── security/
-
-│   │           ├── service/
-
-│   │           └── ApiChaosSandboxApplicationTests.java
-
-│   │
-
-│   ├── Dockerfile
-
-│   ├── pom.xml
-
-│   ├── mvnw
-
-│   └── mvnw.cmd
-
-│
-
-├── frontend/
-
-│   ├── src/
-
-│   │   ├── assets/
-
-│   │   ├── components/
-
-│   │   │   ├── AuthGate.jsx
-
-│   │   │   └── TrafficChart.jsx
-
-│   │   │
-
-│   │   ├── pages/
-
-│   │   │   ├── Analytics.jsx
-
-│   │   │   ├── APIConsole.jsx
-
-│   │   │   ├── Contracts.jsx
-
-│   │   │   ├── Documentation.jsx
-
-│   │   │   ├── Login.jsx
-
-│   │   │   ├── ResilienceReport.jsx
-
-│   │   │   ├── SandboxManagement.jsx
-
-│   │   │   ├── Settings.jsx
-
-│   │   │   └── TrafficMonitor.jsx
-
-│   │   │
-
-│   │   ├── services/
-
-│   │   │   └── api.js
-
-│   │   │
-
-│   │   ├── App.css
-
-│   │   ├── App.jsx
-
-│   │   ├── index.css
-
-│   │   └── main.jsx
-
-│   │
-
-│   └── package.json
-
-│
-
-├── .github/
-
-└── .gitignore
+|-- README.md
 
 ```
 
 
 
-\---
-
-
-
-\## Getting Started
-
-
-
-Follow these steps to run the project locally.
+\## Local Setup
 
 
 
@@ -576,17 +238,11 @@ Follow these steps to run the project locally.
 
 
 
-Make sure the following tools are installed:
+\- Java 21
 
+\- Node.js and npm
 
-
-\- Java Development Kit (JDK) 21
-
-\- Node.js
-
-\- npm
-
-\- MySQL 8.0 or compatible database
+\- MySQL 8+
 
 \- Git
 
@@ -600,27 +256,13 @@ Make sure the following tools are installed:
 
 git clone https://github.com/DarillynDarsha/api-chaos-sandbox.git
 
-
-
 cd api-chaos-sandbox
 
 ```
 
 
 
-\### 2. Backend Configuration
-
-
-
-Navigate to the backend directory:
-
-
-
-```bash
-
-cd backend
-
-```
+\### 2. Backend Setup
 
 
 
@@ -636,29 +278,19 @@ CREATE DATABASE api\_chaos\_sandbox;
 
 
 
-Configure the following environment variables:
+Navigate to the backend:
 
 
 
-| Environment Variable | Description |
+```powershell
 
-|---|---|
+cd backend
 
-| `DB\_URL` | Database JDBC connection URL |
-
-| `DB\_USERNAME` | Database username |
-
-| `DB\_PASSWORD` | Database password |
-
-| `JWT\_SECRET` | JWT signing secret |
-
-| `CORS\_ALLOWED\_ORIGINS` | Allowed frontend origins |
-
-| `PORT` | Backend server port |
+```
 
 
 
-Example configuration using PowerShell:
+Configure the required environment variables:
 
 
 
@@ -674,13 +306,11 @@ $env:JWT\_SECRET="your\_secure\_jwt\_secret"
 
 $env:CORS\_ALLOWED\_ORIGINS="http://localhost:5173"
 
-$env:PORT="8080"
-
 ```
 
 
 
-Run the Spring Boot application:
+Run the application:
 
 
 
@@ -692,7 +322,7 @@ Run the Spring Boot application:
 
 
 
-The backend will start at:
+Backend runs on:
 
 
 
@@ -704,27 +334,17 @@ http://localhost:8080
 
 
 
-\### 3. Frontend Configuration
+\### 3. Frontend Setup
 
 
 
-Open another terminal and navigate to the frontend directory:
+Open another terminal:
 
 
 
-```bash
+```powershell
 
 cd frontend
-
-```
-
-
-
-Install the dependencies:
-
-
-
-```bash
 
 npm install
 
@@ -744,11 +364,11 @@ VITE\_API\_BASE\_URL=http://localhost:8080/api
 
 
 
-Start the frontend development server:
+Start the development server:
 
 
 
-```bash
+```powershell
 
 npm run dev
 
@@ -756,7 +376,7 @@ npm run dev
 
 
 
-The frontend will be available at:
+Frontend runs on:
 
 
 
@@ -768,45 +388,15 @@ http://localhost:5173
 
 
 
-\---
-
-
-
 \## Testing
 
 
 
-Automated backend tests cover application functionality, authentication, request forwarding, URL validation, DNS resolution, and security-related behavior.
+\### Backend
 
 
 
-\### Backend Test Results
-
-
-
-\*\*Latest successful test execution:\*\*
-
-
-
-| Test Metric | Result |
-
-|---|---:|
-
-| Total Tests | 98 |
-
-| Passed | 98 |
-
-| Failures | 0 |
-
-| Errors | 0 |
-
-| Skipped | 0 |
-
-| Build Status | SUCCESS |
-
-
-
-Run backend tests:
+Run the complete test suite:
 
 
 
@@ -814,27 +404,33 @@ Run backend tests:
 
 cd backend
 
-
-
-$env:JWT\_SECRET="LocalTestingOnly\_ChaosLab\_2026\_Secret\_Key\_123456789"
-
-
-
 .\\mvnw.cmd test
 
 ```
 
 
 
-The example secret above is intended only for local testing. Use a separate secure secret in production.
+\*\*Latest test results:\*\*
 
 
 
-\### Frontend Validation
+\- Total tests: 98
+
+\- Failures: 0
+
+\- Errors: 0
+
+\- Skipped: 0
+
+\- Build status: SUCCESS
 
 
 
-Run ESLint:
+\### Frontend
+
+
+
+Run lint checks:
 
 
 
@@ -846,7 +442,7 @@ npm run lint
 
 
 
-Create a production build:
+Create production build:
 
 
 
@@ -858,11 +454,7 @@ npm run build
 
 
 
-Both frontend checks completed successfully.
-
-
-
-\---
+Both checks completed successfully.
 
 
 
@@ -870,43 +462,19 @@ Both frontend checks completed successfully.
 
 
 
-The application is deployed using the following services:
-
-
-
-| Component | Hosting Platform |
+| Component | Platform |
 
 |---|---|
 
-| React Frontend | Vercel |
+| Frontend | Vercel |
 
-| Spring Boot Backend | Render |
+| Backend | Render |
 
-| Production Database | TiDB Cloud |
-
-
-
-\### Production URLs
+| Database | TiDB Cloud |
 
 
 
-| Service | URL |
-
-|---|---|
-
-| Application | https://chaoslab-api-sandbox.vercel.app/ |
-
-| Backend | https://api-chaos-sandbox.onrender.com |
-
-| Health Check | https://api-chaos-sandbox.onrender.com/actuator/health |
-
-
-
-The frontend communicates with the deployed backend through the configured `VITE\_API\_BASE\_URL`.
-
-
-
-\---
+The frontend communicates with the deployed Spring Boot backend through the configured API base URL.
 
 
 
@@ -914,23 +482,13 @@ The frontend communicates with the deployed backend through the configured `VITE
 
 
 
-Potential areas for further development include:
+\- Advanced API performance comparisons.
 
+\- Exportable test and resilience reports.
 
+\- Extended contract testing capabilities.
 
-\- Expanded API contract testing capabilities.
-
-\- Additional performance analysis metrics.
-
-\- Enhanced regression reporting.
-
-\- More advanced resilience testing scenarios.
-
-\- Extended API documentation and reporting features.
-
-
-
-\---
+\- Additional monitoring and reporting features.
 
 
 
@@ -946,11 +504,7 @@ B.Tech — Information Technology
 
 
 
-GitHub: \[DarillynDarsha](https://github.com/DarillynDarsha)
-
-
-
-Repository: \[API Contract \& Chaos Sandbox](https://github.com/DarillynDarsha/api-chaos-sandbox)
+GitHub: DarillynDarsha
 
 
 
@@ -958,13 +512,5 @@ Repository: \[API Contract \& Chaos Sandbox](https://github.com/DarillynDarsha/a
 
 
 
-\### Project Purpose
-
-
-
-ChaosLab is an internship and portfolio project developed to demonstrate practical skills in full-stack development, REST API integration, Spring Boot backend development, authentication, API contract validation, automated testing, and chaos engineering concepts.
-
-
-
-\*\*Explore More. Test Better. Build Resilient APIs.\*\*
+\*ChaosLab is an internship and portfolio project built to explore API testing, contract validation, and resilience engineering.\*
 
